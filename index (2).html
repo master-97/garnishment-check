@@ -1,0 +1,555 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wage Garnishment Check and Objection Letter</title>
+<meta name="description" content="Check how much of your paycheck can legally be garnished under federal and state law, and print an objection letter.">
+<style>:root{
+  --ink:#0f172a; --muted:#5b667a; --line:#e3e7ef; --bg:#f5f6fa; --card:#ffffff;
+  --accent:#1d4ed8; --accent-soft:#eef2ff; --good:#0f766e; --good-soft:#ecfdf5;
+  --bad:#b91c1c; --bad-soft:#fef2f2; --warn:#b45309; --warn-soft:#fffbeb;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-text-size-adjust:100%}
+.wrap{max-width:860px;margin:0 auto;padding:22px 16px 64px}
+header.top{padding:6px 0 18px}
+.brandrow{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.mark{width:26px;height:26px;border-radius:8px;background:var(--accent);display:flex;align-items:center;justify-content:center;color:#fff;font-size:14px;font-weight:800}
+h1{font-size:29px;line-height:1.2;margin:14px 0 8px;letter-spacing:-.02em}
+.lede{color:var(--muted);margin:0 0 14px;font-size:16px;max-width:640px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 4px}
+.chip{font-size:12.5px;color:var(--muted);background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 11px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin:0 0 16px;box-shadow:0 1px 2px rgba(15,23,42,.04)}
+.card h2{font-size:15px;letter-spacing:.02em;text-transform:uppercase;color:var(--muted);margin:0 0 14px;font-weight:700}
+label{display:block;font-size:13.5px;font-weight:600;color:var(--ink);margin:0 0 6px}
+.hint{font-size:12.5px;color:var(--muted);margin:6px 0 0;line-height:1.45}
+input,select{width:100%;height:46px;border:1px solid var(--line);border-radius:11px;padding:0 12px;font:inherit;color:var(--ink);background:#fff;appearance:none}
+select{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8'><path d='M1 1l5 5 5-5' fill='none' stroke='%235b667a' stroke-width='1.8' stroke-linecap='round'/></svg>");background-repeat:no-repeat;background-position:right 14px center;padding-right:34px}
+input:focus,select:focus{outline:2px solid var(--accent-soft);border-color:var(--accent)}
+.row{display:grid;gap:14px;margin:0 0 14px}
+.row.two{grid-template-columns:1fr 1fr}
+.row.three{grid-template-columns:1fr 1fr 1fr}
+@media(max-width:560px){.row.two,.row.three{grid-template-columns:1fr}}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:8px}
+@media(max-width:560px){.days{grid-template-columns:repeat(4,1fr)}}
+.day label{font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:700}
+.day input{text-align:center;padding:0;height:44px}
+.seg{display:flex;border:1px solid var(--line);border-radius:11px;overflow:hidden;background:#fff}
+.seg button{flex:1;border:0;background:#fff;font:inherit;font-size:14px;padding:12px 8px;color:var(--muted);cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--accent-soft);color:var(--accent);font-weight:700}
+.result{background:linear-gradient(180deg,#fff,#fbfcff);border:1px solid var(--line);border-radius:16px;padding:20px;margin:0 0 16px}
+.big{font-size:40px;font-weight:800;letter-spacing:-.03em;margin:2px 0 2px;line-height:1.1}
+.big small{font-size:15px;font-weight:600;color:var(--muted);letter-spacing:0}
+.kicker{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0 0}
+@media(max-width:560px){.split{grid-template-columns:1fr}}
+.mini{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.mini .k{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;font-weight:700}
+.mini .v{font-size:20px;font-weight:700;margin-top:2px}
+table{width:100%;border-collapse:collapse;font-size:14px;margin:8px 0 0}
+td,th{padding:9px 0;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.badge{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:700;border-radius:999px;padding:6px 12px}
+.badge.bad{background:var(--bad-soft);color:var(--bad)}
+.badge.good{background:var(--good-soft);color:var(--good)}
+.badge.warn{background:var(--warn-soft);color:var(--warn)}
+.badge .dot{width:8px;height:8px;border-radius:50%;background:currentColor}
+.note{background:#fbfcff;border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:10px;padding:12px 14px;font-size:13.5px;color:var(--muted);margin:12px 0 0}
+.note.warn{border-left-color:var(--warn);background:var(--warn-soft);color:#7c4a08}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 0}
+button.act{font:inherit;font-weight:700;font-size:14px;border-radius:11px;padding:12px 18px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}
+button.act.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+button.act:active{transform:translateY(1px)}
+.letter{background:#fff;border:1px solid var(--line);border-radius:12px;padding:26px 24px;font-family:Georgia,"Times New Roman",serif;font-size:14.5px;line-height:1.65;white-space:pre-wrap;color:#111}
+.letter .sig{margin-top:18px}
+details{border-top:1px solid var(--line);padding:14px 0 0;margin:14px 0 0}
+summary{cursor:pointer;font-weight:700;font-size:14px;color:var(--ink)}
+details ul{margin:10px 0 0;padding-left:18px;color:var(--muted);font-size:13.5px}
+details li{margin:0 0 7px}
+a{color:var(--accent)}
+.src{font-size:12.5px;color:var(--muted);line-height:1.6}
+.src code{background:#f1f3f9;border-radius:5px;padding:1px 5px;font-size:12px}
+footer.foot{margin-top:26px;font-size:12.5px;color:var(--muted);line-height:1.6}
+.footbtns{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.gum,.support{display:inline-block;text-decoration:none;border-radius:10px;padding:11px 16px;font-size:13.5px;font-weight:700;line-height:1}
+.gum{border:1px solid var(--line);color:var(--ink);background:#fff}
+.support{border:1px solid #f0b429;color:#003087;background:#ffc439;display:inline-flex;align-items:center;gap:8px}
+.support .pp{font-weight:900;font-style:italic;font-size:15px;letter-spacing:-.02em}
+@media(max-width:520px){.support.top{order:3;width:100%;justify-content:center;padding:14px 16px;font-size:15px;margin-top:2px}}
+.support:hover{background:#ffcf5c}
+.gum:hover{background:#fafbff}
+.hide{display:none!important}
+@page{margin:16mm}
+@media print{
+  html,body{background:#fff;height:auto}
+  .wrap{max-width:none;margin:0;padding:0}
+  .wrap > *{display:none!important}
+  #letterCard{display:block!important;border:0;border-radius:0;box-shadow:none;padding:0;margin:0;background:#fff}
+  #letterCard > h2,#letterCard > .row,#letterCard > .btns{display:none!important}
+  #letter{display:block!important;border:0;border-radius:0;padding:0;margin:0;background:#fff;font-size:11.5pt;line-height:1.5;white-space:pre-wrap}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div class="brandrow">
+  <div class="brand"><span class="mark">WG</span> Garnishment Check</div>
+  <a class="support top" href="https://paypal.me/AteleStudio" target="_blank" rel="noopener"><span class="pp">PayPal</span> Support this tool</a>
+  </div>
+  <h1>How much can they take from your pay?</h1>
+  <p class="lede">Enter your pay and what is being withheld. The tool applies the federal limit and your state's limit, shows the difference, and writes the objection letter.</p>
+  <div class="chips"><span class="chip">Works offline</span><span class="chip">Nothing leaves your device</span><span class="chip">Federal limit + 10 state rules</span></div>
+</header>
+
+<div class="card">
+  <h2>1. Your pay</h2>
+  <div class="row two">
+    <div>
+      <label for="state">State where you work</label>
+      <select id="state"></select>
+    </div>
+    <div>
+      <label for="period">How often you are paid</label>
+      <select id="period">
+        <option value="weekly">Every week</option>
+        <option value="biweekly">Every two weeks</option>
+        <option value="semimonthly">Twice a month</option>
+        <option value="monthly">Once a month</option>
+      </select>
+    </div>
+  </div>
+  <div class="row two">
+    <div>
+      <label for="gross">Gross pay each payday ($)</label>
+      <input id="gross" type="number" min="0" step="0.01" value="1800" inputmode="decimal">
+      <p class="hint">Before taxes and other deductions.</p>
+    </div>
+    <div>
+      <label for="disposable">Take-home after legal deductions ($)</label>
+      <input id="disposable" type="number" min="0" step="0.01" value="1450" inputmode="decimal">
+      <p class="hint">After income tax, Social Security, Medicare and anything else the law requires. Not after union dues, insurance or 401(k).</p>
+    </div>
+  </div>
+  <div class="row two">
+    <div>
+      <label for="debtType">What is the garnishment for?</label>
+      <select id="debtType">
+        <option value="consumer">Credit card, loan, medical bill, court judgment</option>
+        <option value="support">Child support or alimony</option>
+        <option value="student">Defaulted federal student loan</option>
+        <option value="tax">Federal or state tax</option>
+      </select>
+    </div>
+    <div>
+      <label for="withheld">Amount being taken each payday ($)</label>
+      <input id="withheld" type="number" min="0" step="0.01" value="480" inputmode="decimal">
+    </div>
+  </div>
+  <div id="supportWrap" class="row two hide">
+    <div>
+      <label for="supportingOtherFamily">Do you support another spouse or child?</label>
+      <select id="supportingOtherFamily"><option value="no">No</option><option value="yes">Yes</option></select>
+    </div>
+    <div>
+      <label for="arrears">Are you more than 12 weeks behind?</label>
+      <select id="arrears"><option value="no">No</option><option value="yes">Yes</option></select>
+    </div>
+  </div>
+  <div id="flWrap" class="row two hide">
+    <div>
+      <label for="headOfFamily">Do you provide more than half the support of a child or other dependent?</label>
+      <select id="headOfFamily"><option value="no">No</option><option value="yes">Yes</option></select>
+    </div>
+  </div>
+</div>
+
+<div class="result">
+  <div class="kicker">Most that can be taken each payday</div>
+  <div class="big" id="cap">$0.00</div>
+  <div id="verdict" class="badge good"><span class="dot"></span><span id="verdictText">Within the limit</span></div>
+  <div class="split">
+    <div class="mini"><div class="k">Being taken now</div><div class="v" id="withheldOut">$0.00</div></div>
+    <div class="mini"><div class="k">Over the limit</div><div class="v" id="overOut">$0.00</div></div>
+  </div>
+  <table>
+    <tr><th>Item</th><th class="n">Value</th></tr>
+    <tr><td>Federal limit per payday</td><td class="n" id="fedOut">$0.00</td></tr>
+    <tr><td>Your state's limit per payday</td><td class="n" id="stateOut">$0.00</td></tr>
+    <tr><td>Amount that must stay with you</td><td class="n" id="protOut">$0.00</td></tr>
+    <tr><td>Over the limit per year</td><td class="n" id="yearOut">$0.00</td></tr>
+  </table>
+  <div class="note" id="basis"></div>
+</div>
+
+<div class="card">
+  <h2>2. What to do with this</h2>
+  <details open>
+    <summary>Steps that work</summary>
+    <ul>
+      <li><strong>Send the letter to payroll first.</strong> Most over-withholding is fixed by the payroll department once the limit is pointed out, because the employer is the one that can be sued for taking too much.</li>
+      <li><strong>File the court's exemption form.</strong> A garnishment comes from a court order or an agency. Ask the court clerk for the claim of exemption or objection form. In California it is form WG-006. In New York you can challenge the income execution under CPLR 5231.</li>
+      <li><strong>Keep every pay stub.</strong> The stub shows gross, deductions and the garnishment line. That is the evidence.</li>
+      <li><strong>Multiple garnishments do not stack.</strong> The limit is the total taken per payday, not per order.</li>
+      <li><strong>You cannot be fired over one garnishment.</strong> 15 U.S.C. 1673(b) protects you. Being fired for a second one is not covered.</li>
+      <li><strong>If you are the sole support of a family</strong>, ask about a hardship exemption. Several states protect more than the federal floor.</li>
+    </ul>
+  </details>
+</div>
+
+<div class="card" id="letterCard">
+  <h2>3. Your objection letter</h2>
+  <div class="row two">
+    <div><label for="myName">Your name</label><input id="myName" placeholder="Jordan Reyes"></div>
+    <div><label for="myAddr">Your address</label><input id="myAddr" placeholder="12 Oak Street, Fresno, CA 93701"></div>
+  </div>
+  <div class="row two">
+    <div><label for="empName">Employer name</label><input id="empName" placeholder="Sunrise Logistics LLC"></div>
+    <div><label for="empAddr">Employer address</label><input id="empAddr" placeholder="440 Warehouse Way, Fresno, CA 93706"></div>
+  </div>
+  <div class="row three">
+    <div><label for="creditor">Creditor or collector</label><input id="creditor" placeholder="Midland Credit Management"></div>
+    <div><label for="caseNo">Case number (if you have it)</label><input id="caseNo" placeholder="26-CV-01842"></div>
+    <div><label for="since">Taking this amount since</label><input id="since" placeholder="October 2026"></div>
+  </div>
+  <div class="btns">
+    <button class="act primary" id="printBtn" type="button">Print or save as PDF</button>
+    <button class="act" id="copyBtn" type="button">Copy letter</button>
+  </div>
+  <div class="letter" id="letter" style="margin-top:16px"></div>
+</div>
+
+<div class="card">
+  <h2>What this does not cover</h2>
+  <details open>
+    <summary>Limits of the calculation</summary>
+    <ul>
+      <li>It checks the <strong>amount</strong> that can be taken. It does not tell you whether the debt is yours, whether it is too old to collect, or whether the judgment was properly served. Those are separate defences and often stronger ones.</li>
+      <li>State rules change every year, and some states protect more than the rule built in here. Ten states are calculated specifically: California, Florida, Illinois, Massachusetts, New York, North Carolina, Pennsylvania, South Carolina, Texas and Washington. Everywhere else the federal limit is used.</li>
+      <li>Local minimum wages (cities and counties) can raise the protected amount in California and Washington. The state minimum wage is used here.</li>
+      <li>Child support, federal student loans and tax levies follow different rules. The tool shows those limits but does not check the underlying order.</li>
+      <li>Not legal advice. If your rent or food is at risk, contact a legal aid office in your county; garnishment defence is one of the things they do most.</li>
+    </ul>
+  </details>
+  <details>
+    <summary>Where the rules come from</summary>
+    <div class="src">
+      <p>15 U.S.C. § 1673(a): the lesser of 25% of disposable earnings or the amount over 30 times the federal minimum wage. <a href="https://uscode.house.gov/us/usc/t15/s1673/" target="_blank" rel="noopener">uscode.house.gov, 15 USC 1673</a></p>
+      <p>U.S. Department of Labor, Fact Sheet #30, Wage Garnishment Protections of the Consumer Credit Protection Act, December 2024: the pay-period table, the 50/60% child support limits, the extra 5% for arrears, and the 15% federal agency limit. <a href="https://www.dol.gov/agencies/whd/fact-sheets/30-cppa" target="_blank" rel="noopener">dol.gov fact sheet 30</a></p>
+      <p>California: Code of Civil Procedure § 706.050, the lesser of 20% of disposable earnings or 40% of the amount over 48 times the state minimum wage. <a href="https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CCP&sectionNum=706.050" target="_blank" rel="noopener">leginfo.ca.gov</a></p>
+      <p>New York: CPLR § 5231, 10% of gross, capped at the lesser of 25% of disposable earnings or the amount over 30 times the higher of the federal or state minimum wage. <a href="https://www.nysenate.gov/legislation/laws/CVP/5231" target="_blank" rel="noopener">nysenate.gov</a></p>
+      <p>Illinois: 735 ILCS 5/12-803. Massachusetts: M.G.L. c. 246 § 28. Washington: RCW 6.27.150. Florida: Fla. Stat. § 222.11. North Carolina: G.S. § 1-362.</p>
+      <p>Texas: Tex. Prop. Code § 42.001, current wages exempt except for child support. Pennsylvania: 42 Pa.C.S. § 8127. South Carolina: S.C. Code § 37-5-104, no garnishment on consumer credit debts.</p>
+      <p>State minimum wages: U.S. Department of Labor, updated November 5, 2026. <a href="https://www.dol.gov/agencies/whd/minimum-wage/state" target="_blank" rel="noopener">dol.gov state minimum wage laws</a></p>
+    </div>
+  </details>
+</div>
+
+<footer class="foot">
+  <div>General information, not legal advice. Federal figure checked December 31, 2026; the federal minimum wage is still $7.25 an hour, so the federal floor has not moved.</div>
+  <div class="footbtns">
+    <a class="support" href="https://paypal.me/AteleStudio" target="_blank" rel="noopener">Support this tool via PayPal</a>
+    <a class="gum" href="https://3068896317952.gumroad.com" target="_blank" rel="noopener">More tools by Master</a>
+  </div>
+</footer>
+</div>
+
+<script>const STATE_LIST = [
+ ["AL","Alabama",7.25,"FED"],["AK","Alaska",14.00,"AK"],["AZ","Arizona",15.15,"FED"],["AR","Arkansas",11.00,"FED"],
+ ["CA","California",16.90,"CA"],["CO","Colorado",15.16,"CO"],["CT","Connecticut",16.94,"FED"],["DE","Delaware",15.00,"FED"],
+ ["DC","District of Columbia",18.40,"FED"],["FL","Florida",15.00,"FED"],["GA","Georgia",7.25,"FED"],["HI","Hawaii",16.00,"FED"],
+ ["ID","Idaho",7.25,"FED"],["IL","Illinois",15.00,"FED"],["IN","Indiana",7.25,"FED"],["IA","Iowa",7.25,"FED"],
+ ["KS","Kansas",7.25,"FED"],["KY","Kentucky",7.25,"FED"],["LA","Louisiana",7.25,"FED"],["ME","Maine",15.10,"FED"],
+ ["MD","Maryland",15.00,"FED"],["MA","Massachusetts",15.00,"FED"],["MI","Michigan",13.73,"FED"],["MN","Minnesota",11.41,"FED"],
+ ["MS","Mississippi",7.25,"FED"],["MO","Missouri",15.00,"FED"],["MT","Montana",10.85,"FED"],["NE","Nebraska",15.00,"FED"],
+ ["NV","Nevada",12.00,"NV"],["NH","New Hampshire",7.25,"FED"],["NJ","New Jersey",15.92,"FED"],["NM","New Mexico",12.00,"FED"],
+ ["NY","New York",17.00,"FED"],["NC","North Carolina",7.25,"FED"],["ND","North Dakota",7.25,"FED"],["OH","Ohio",11.00,"FED"],
+ ["OK","Oklahoma",7.25,"FED"],["OR","Oregon",15.55,"FED"],["PA","Pennsylvania",7.25,"FED"],["RI","Rhode Island",16.00,"FED"],
+ ["SC","South Carolina",7.25,"FED"],["SD","South Dakota",11.85,"FED"],["TN","Tennessee",7.25,"FED"],["TX","Texas",7.25,"FED"],
+ ["UT","Utah",7.25,"FED"],["VT","Vermont",14.42,"FED"],["VA","Virginia",12.77,"FED"],["WA","Washington",17.13,"FED"],
+ ["WV","West Virginia",8.75,"FED"],["WI","Wisconsin",7.25,"FED"],["WY","Wyoming",7.25,"FED"]
+];
+const STATE_NOTES = {
+ CA: "California pays daily overtime: over 8 hours in a day at 1.5x, over 12 at 2x, and all hours on the 7th consecutive day worked at 1.5x (over 8 on that day at 2x). Labor Code section 510.",
+ AK: "Alaska pays daily overtime after 8 hours in a day, plus weekly overtime after 40. Alaska Statute 23.10.350.",
+ CO: "Colorado pays daily overtime after 12 hours in a day, plus weekly overtime after 40. Colorado COMPS Order, 7 CCR 1103-1.",
+ NV: "Nevada adds daily overtime after 8 hours only for employees earning less than 1.5 times the state minimum wage. Nevada Revised Statutes 608.018. This tool uses the weekly 40-hour rule for Nevada.",
+ MN: "Minnesota requires overtime after 48 hours in a week for some employers. Minnesota Statutes 177.25. This tool uses the federal 40-hour rule for Minnesota.",
+ KY: "Kentucky requires premium pay for hours worked on the 7th consecutive day in some cases. Kentucky Revised Statutes 337.050. This tool uses the federal 40-hour rule for Kentucky.",
+ PR: "Puerto Rico pays daily overtime after 8 hours and on the statutory rest day.",
+ VI: "The U.S. Virgin Islands pay daily overtime after 8 hours and for the 6th and 7th consecutive day."
+};
+function stateInfo(code){
+  const row = STATE_LIST.find(function(r){return r[0]===code;}) || ["FED","Federal rules only",7.25,"FED"];
+  return {code:row[0], name:row[1], minWage:row[2], mode:row[3], note:STATE_NOTES[row[0]]||""};
+}
+function hoursArrayFromDays(days){ return days.map(function(d){ var n = Number(d); return isFinite(n) && n>0 ? n : 0; }); }
+function multipliersFor(mode, hours){
+  var mult = [];
+  for (var d=0; d<7; d++){
+    var h = hours[d], arr = [];
+    for (var i=1; i<=h; i++){
+      var m = 1;
+      if (mode==="CA"){ if (i>12) m=2; else if (i>8) m=1.5; }
+      if (mode==="AK"){ if (i>8) m=1.5; }
+      if (mode==="CO"){ if (i>12) m=1.5; }
+      arr.push(m);
+    }
+    mult.push(arr);
+  }
+  if (mode==="CA"){
+    var sevenDays = hours.every(function(h){return h>0;});
+    if (sevenDays){
+      for (var i2=1; i2<=hours[6]; i2++){
+        var m2 = i2>8 ? 2 : 1.5;
+        if (m2 > mult[6][i2-1]) mult[6][i2-1] = m2;
+      }
+    }
+  }
+  var running = 0;
+  for (var d2=0; d2<7; d2++){
+    for (var i3=0; i3<mult[d2].length; i3++){
+      running++;
+      if (running>40 && mult[d2][i3] < 1.5) mult[d2][i3] = 1.5;
+    }
+  }
+  return mult;
+}
+function computeOvertime(input){
+  var st = stateInfo(input.state||"FED");
+  var hours = hoursArrayFromDays(input.days||[]);
+  var weeks = Math.max(1, Math.floor(Number(input.weeks)||1));
+  var totalHours = hours.reduce(function(a,b){return a+b;},0);
+  var mult = multipliersFor(st.mode, hours);
+  var straight=0, ot15=0, ot2=0, i, d, m;
+  for (d=0; d<7; d++){ for (i=0; i<mult[d].length; i++){ m = mult[d][i]; if (m>=2) ot2++; else if (m>=1.5) ot15++; else straight++; } }
+  var rate = 0;
+  if (input.payType==="salary"){ rate = totalHours>0 ? (Number(input.weeklySalary)||0)/totalHours : 0; }
+  else { rate = Number(input.hourlyRate)||0; }
+  var paidNothing = input.payMode !== "straight";
+  var weeklyOwed = 0;
+  for (d=0; d<7; d++){
+    for (i=0; i<mult[d].length; i++){
+      m = mult[d][i];
+      if (m>1) weeklyOwed += (paidNothing ? m : (m-1))*rate;
+    }
+  }
+  if (totalHours===0 || rate<=0) weeklyOwed = 0;
+  var owed = weeklyOwed*weeks;
+  var liquidated = owed;
+  return {
+    state: st, weeks: weeks, totalHours: totalHours, perWeekHours: totalHours,
+    straight: straight, ot15: ot15, ot2: ot2,
+    rate: rate, weeklyOwed: weeklyOwed, owed: owed, liquidated: liquidated,
+    total: owed+liquidated,
+    lookback2: weeklyOwed*52*2, lookback3: weeklyOwed*52*3
+  };
+}
+if (typeof module!=="undefined") module.exports = {computeOvertime:computeOvertime, multipliersFor:multipliersFor, stateInfo:stateInfo};
+
+const FED_MIN = 7.25;
+const PERIOD_MULT = {weekly:1, biweekly:2, semimonthly:2.1666666667, monthly:4.3333333333};
+const PERIODS_PER_YEAR = {weekly:52, biweekly:26, semimonthly:24, monthly:12};
+const PERIOD_LABEL = {weekly:"week", biweekly:"two weeks", semimonthly:"half month", monthly:"month"};
+const GARN_STATES = {
+  AL:{rule:"federal"},AK:{rule:"federal"},AZ:{rule:"federal"},AR:{rule:"federal"},
+  CA:{rule:"ca",minWage:16.90,cite:"California Code of Civil Procedure section 706.050"},
+  CO:{rule:"federal"},CT:{rule:"federal"},DE:{rule:"federal"},DC:{rule:"federal"},
+  FL:{rule:"fl",cite:"Florida Statutes section 222.11"},
+  GA:{rule:"federal"},HI:{rule:"federal"},ID:{rule:"federal"},
+  IL:{rule:"il",minWage:15.00,cite:"735 ILCS 5/12-803"},
+  IN:{rule:"federal"},IA:{rule:"federal"},KS:{rule:"federal"},KY:{rule:"federal"},LA:{rule:"federal"},
+  ME:{rule:"federal"},MD:{rule:"federal"},
+  MA:{rule:"ma",minWage:15.00,cite:"Massachusetts General Laws chapter 246, section 28"},
+  MI:{rule:"federal"},MN:{rule:"federal"},MS:{rule:"federal"},MO:{rule:"federal"},MT:{rule:"federal"},
+  NE:{rule:"federal"},NV:{rule:"federal"},NH:{rule:"federal"},NJ:{rule:"federal"},NM:{rule:"federal"},
+  NY:{rule:"ny",minWage:17.00,cite:"New York Civil Practice Law and Rules section 5231"},
+  NC:{rule:"ncfamily",cite:"North Carolina General Statutes section 1-362"},
+  ND:{rule:"federal"},OH:{rule:"federal"},OK:{rule:"federal"},OR:{rule:"federal"},
+  PA:{rule:"none",cite:"42 Pennsylvania Consolidated Statutes section 8127"},
+  RI:{rule:"federal"},SC:{rule:"none",cite:"South Carolina Code section 37-5-104"},
+  SD:{rule:"federal"},TN:{rule:"federal"},
+  TX:{rule:"none",cite:"Texas Property Code section 42.001"},
+  UT:{rule:"federal"},VT:{rule:"federal"},VA:{rule:"federal"},
+  WA:{rule:"wa",minWage:17.13,cite:"Revised Code of Washington section 6.27.150"},
+  WV:{rule:"federal"},WI:{rule:"federal"},WY:{rule:"federal"}
+};
+function round2(x){ return Math.round((x+Number.EPSILON)*100)/100; }
+function money(x){ return round2(x); }
+function federalCap(disposable, period){
+  const t = FED_MIN*30*PERIOD_MULT[period];
+  return money(Math.max(0, Math.min(disposable*0.25, disposable - t)));
+}
+function stateCapConsumer(code, disposable, gross, period, opts){
+  const st = GARN_STATES[code] || {rule:"federal"};
+  const m = PERIOD_MULT[period];
+  if (st.rule==="none") return {cap:0, basis:"Your state does not allow wage garnishment for this kind of debt."};
+  if (st.rule==="ncfamily") return {cap:federalCap(disposable,period), basis:"North Carolina protects earnings you need to support your family (G.S. 1-362); a court decides how much that is. The federal limit is shown."};
+  if (st.rule==="ca"){
+    const hours = {weekly:48, biweekly:96, semimonthly:104, monthly:208}[period];
+    const threshold = hours*st.minWage;
+    const cap = Math.min(disposable*0.20, 0.40*Math.max(0, disposable-threshold));
+    return {cap:money(Math.max(0,cap)), basis:"California: the lesser of 20% of disposable earnings or 40% of what is left after "+hours+" times the state minimum wage ($"+st.minWage.toFixed(2)+")."};
+  }
+  if (st.rule==="ny"){
+    const threshold = 30*Math.max(FED_MIN, st.minWage)*m;
+    const cap = Math.min(disposable*0.25, Math.max(0, disposable-threshold), gross*0.10);
+    return {cap:money(Math.max(0,cap)), basis:"New York: 10% of gross pay, capped at the lesser of 25% of disposable earnings or the amount over 30 times the higher of the federal or state minimum wage."};
+  }
+  if (st.rule==="il"){
+    const threshold = 45*Math.max(FED_MIN, st.minWage)*m;
+    const cap = Math.min(gross*0.15, Math.max(0, disposable-threshold));
+    return {cap:money(Math.max(0,cap)), basis:"Illinois: the lesser of 15% of gross pay or the amount of disposable earnings over 45 times the minimum wage."};
+  }
+  if (st.rule==="ma"){
+    const exempt = Math.max(gross*0.85, 50*Math.max(FED_MIN, st.minWage)*m);
+    return {cap:money(Math.max(0, gross-exempt)), basis:"Massachusetts: the greater of 85% of gross pay or 50 times the minimum wage is protected, so only the rest can be taken."};
+  }
+  if (st.rule==="wa"){
+    const exempt = Math.max(35*st.minWage*m, disposable*0.80);
+    return {cap:money(Math.max(0, disposable-exempt)), basis:"Washington, consumer debt: the greater of 35 times the state minimum wage or 80% of disposable earnings is protected."};
+  }
+  if (st.rule==="fl"){
+    if (opts && opts.headOfFamily){
+      const exempt = 750*m;
+      if (disposable<=exempt) return {cap:0, basis:"Florida: a head of family earning $750 a week or less in disposable earnings is fully protected."};
+      return {cap:federalCap(disposable,period), basis:"Florida: above $750 a week, the federal limit applies to a head of family."};
+    }
+    return {cap:federalCap(disposable,period), basis:"Florida: the federal limit applies if you are not a head of family."};
+  }
+  return {cap:federalCap(disposable,period), basis:"No stricter state limit is built in for this state, so the federal limit is shown."};
+}
+function computeGarnishment(input){
+  const period = input.period||"weekly";
+  const gross = Math.max(0, Number(input.gross)||0);
+  const disposable = Math.max(0, Number(input.disposable)||0);
+  const withheld = Math.max(0, Number(input.withheld)||0);
+  const debt = input.debtType||"consumer";
+  const fed = federalCap(disposable, period);
+  let cap = fed, basis = "Federal limit: the lesser of 25% of disposable earnings or the amount over 30 times the federal minimum wage ($7.25).", kind="federal";
+  if (debt==="consumer"){
+    const s = stateCapConsumer(input.state, disposable, gross, period, input);
+    if (s.cap < fed){ cap = s.cap; basis = s.basis; kind="state"; }
+    else if (s.cap === fed && s.basis.indexOf("does not allow")===0){ cap = 0; basis = s.basis; kind="state"; }
+  } else if (debt==="support"){
+    const pct = (input.supportingOtherFamily?0.50:0.60) + (input.arrears?0.05:0);
+    cap = money(disposable*pct); kind="support";
+    basis = "Child support and alimony: up to "+Math.round(pct*100)+"% of disposable earnings.";
+  } else if (debt==="student"){
+    cap = money(disposable*0.15); kind="student";
+    basis = "Defaulted federal student loans: up to 15% of disposable earnings.";
+  } else if (debt==="tax"){
+    cap = null; kind="tax";
+    basis = "Tax levies are not covered by the 25% wage garnishment limit. The IRS uses its own exemption amount.";
+  }
+  const overage = cap===null ? 0 : Math.max(0, withheld-cap);
+  return {
+    cap:cap, federalCap:fed, overage:money(overage),
+    perYear:money(overage*PERIODS_PER_YEAR[period]),
+    withheld:money(withheld), basis:basis, kind:kind, debtType:debt,
+    periodLabel:PERIOD_LABEL[period], periodsPerYear:PERIODS_PER_YEAR[period],
+    disposable:money(disposable), gross:money(gross)
+  };
+}
+if (typeof module!=="undefined") module.exports={computeGarnishment:computeGarnishment, federalCap:federalCap};
+</script>
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id);};
+  function money(n){ return "$"+(Math.round(n*100)/100).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2}); }
+  function esc(s){ return String(s||"").replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];}); }
+  function fillStates(){
+    var sel=$("state");
+    STATE_LIST.forEach(function(r){ var o=document.createElement("option"); o.value=r[0]; o.textContent=r[1]; sel.appendChild(o); });
+    sel.value="CA";
+  }
+  function read(){
+    return {state:$("state").value, period:$("period").value, gross:$("gross").value, disposable:$("disposable").value,
+            debtType:$("debtType").value, withheld:$("withheld").value,
+            supportingOtherFamily:$("supportingOtherFamily").value==="yes",
+            arrears:$("arrears").value==="yes", headOfFamily:$("headOfFamily").value==="yes"};
+  }
+  function letterText(r,l){
+    var st = (typeof GARN_STATES!=="undefined" && GARN_STATES[l.state]) ? GARN_STATES[l.state] : null;
+    var cite = st && st.cite ? " and "+st.cite : "";
+    var L=[];
+    L.push(esc(l.myName||"[Your name]"));
+    L.push(esc(l.myAddr||"[Your address]"));
+    L.push(esc(l.today));
+    L.push("");
+    L.push(esc(l.empName||"[Employer name]"));
+    L.push("Attn: Payroll Department");
+    L.push(esc(l.empAddr||"[Employer address]"));
+    L.push("");
+    L.push("Re: Wage garnishment"+(l.creditor?" - "+esc(l.creditor):"")+(l.caseNo?", case no. "+esc(l.caseNo):"")+" - request to correct the withholding");
+    L.push("");
+    L.push("Dear Payroll,");
+    L.push("");
+    L.push("A garnishment is being taken from my pay for a debt owed to "+(l.creditor?esc(l.creditor):"a creditor")+". I am paid every "+r.periodLabel+". My gross pay is "+money(r.gross)+" and my disposable earnings, after the deductions the law requires, are "+money(r.disposable)+" per pay period. The amount being withheld is "+money(r.withheld)+" per pay period"+(l.since?" since "+esc(l.since):"")+".");
+    L.push("");
+    if (r.cap===null){
+      L.push("A tax levy is not subject to the 25% wage garnishment limit, so I am asking you to send me the levy notice and the calculation behind the amount withheld so I can check the exempt amount with the issuing agency.");
+    } else {
+      L.push("Under 15 U.S.C. 1673(a)"+cite+", the most that may be withheld from my disposable earnings is "+money(r.cap)+" per pay period.");
+      L.push("");
+      L.push(r.basis);
+      L.push("");
+      if (r.overage>0){
+        L.push("The amount being taken is "+money(r.overage)+" more than the law allows each pay period, which is about "+money(r.perYear)+" a year. I am asking you to reduce the withholding to "+money(r.cap)+" per pay period and to refund the amounts taken above that limit.");
+      } else {
+        L.push("The current withholding is within that limit, and I am writing so the calculation is on the record. Please send me the order and the calculation you used.");
+      }
+    }
+    L.push("");
+    L.push("I am also filing a claim of exemption with the court that issued the order. Please confirm in writing within 10 days that the withholding has been corrected, and send me copies of the order and of my pay records for the periods above.");
+    L.push("");
+    L.push("I understand that under 15 U.S.C. 1673 an employer may not discharge an employee because of a garnishment for a single debt.");
+    L.push("");
+    L.push("Sincerely,");
+    L.push("");
+    L.push("");
+    L.push(esc(l.myName||"[Your name]"));
+    return L.join("\n");
+  }
+  function render(){
+    var inp=read(), r=computeGarnishment(inp);
+    $("cap").textContent = r.cap===null ? "Different rules" : money(r.cap);
+    $("withheldOut").textContent = money(r.withheld);
+    $("overOut").textContent = money(r.overage);
+    $("fedOut").textContent = r.debtType==="consumer" ? money(r.federalCap) : (r.cap===null ? "Not applicable" : money(r.cap));
+    $("stateOut").textContent = r.debtType==="consumer" ? money(Math.min(r.cap,r.federalCap)) : "Not applicable";
+    $("protOut").textContent = r.cap===null ? "Not applicable" : money(Math.max(0, r.disposable-r.cap));
+    $("yearOut").textContent = r.cap===null ? "Not applicable" : money(r.perYear);
+    var v=$("verdict"), t=$("verdictText");
+    v.className="badge";
+    if (r.cap===null){ v.classList.add("warn"); t.textContent="Tax levy: the 25% limit does not apply"; }
+    else if (r.cap===0 && r.withheld>0){ v.classList.add("bad"); t.textContent="This pay should be fully protected"; }
+    else if (r.overage>0.005){ v.classList.add("bad"); t.textContent="Over the limit by "+money(r.overage)+" a payday"; }
+    else { v.classList.add("good"); t.textContent="Within the legal limit"; }
+    $("basis").textContent = r.basis;
+    $("supportWrap").classList.toggle("hide", inp.debtType!=="support");
+    $("flWrap").classList.toggle("hide", inp.state!=="FL" || inp.debtType!=="consumer");
+    $("letter").textContent = letterText(r, {
+      myName:$("myName").value, myAddr:$("myAddr").value, empName:$("empName").value, empAddr:$("empAddr").value,
+      creditor:$("creditor").value, caseNo:$("caseNo").value, since:$("since").value, state:inp.state,
+      today:new Date().toLocaleDateString("en-US",{year:"numeric",month:"long",day:"numeric"})
+    });
+  }
+  $("printBtn").addEventListener("click",function(){ window.print(); });
+  $("copyBtn").addEventListener("click",function(){
+    var t=$("letter").textContent, b=$("copyBtn");
+    if (navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(t).then(function(){ b.textContent="Copied"; setTimeout(function(){b.textContent="Copy letter";},1600); }); }
+    else { var ta=document.createElement("textarea"); ta.value=t; document.body.appendChild(ta); ta.select(); document.execCommand("copy"); ta.remove(); b.textContent="Copied"; setTimeout(function(){b.textContent="Copy letter";},1600); }
+  });
+  document.addEventListener("input", render);
+  document.addEventListener("change", render);
+  fillStates();
+  render();
+})();
+</script>
+</body>
+</html>
